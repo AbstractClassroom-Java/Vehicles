@@ -31,4 +31,22 @@ public abstract class Vehicle {
         sb.append(vehicleType);
         return sb.toString();
     }
+
+
+    protected int toString(int tabLevel, StringBuilder sb) {
+        String tabs = "\t".repeat(tabLevel);
+        sb.append(tabs)
+                .append("Vehicle Information:\n");
+        String newTabs = "\t".repeat(tabLevel + 1);
+        sb.append(newTabs)
+                .append("VIN: ")
+                .append(vin)
+                .append("\n");
+        sb.append(newTabs)
+                .append("Manufacture Year: ")
+                .append(manufactureYear)
+                .append("\n");
+        sb.append(vehicleType.toString(tabLevel + 1));
+        return tabLevel + 1;
+    }
 }
